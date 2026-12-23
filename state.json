@@ -1,0 +1,21 @@
+{
+ "round": 1,
+ "looks": [
+  {
+   "spot": "D",
+   "y": 0.2273,
+   "by": null,
+   "gain": 0
+  },
+  {
+   "spot": "Q",
+   "y": 0.0175,
+   "by": null,
+   "gain": 0
+  }
+ ],
+ "best": null,
+ "total": 0,
+ "players": [],
+ "last": null
+}
