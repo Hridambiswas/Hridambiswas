@@ -156,4 +156,4 @@ def iron(t):
 import os
 out=sys.argv[1];os.makedirs(out,exist_ok=True)
 for t in TH:
-    for n,f in(('title',title),('play',play),('hero',hero),('qstar',qstar),('sepsis',sepsis),('helios',helios),('xsake',xsake),('iron-sentry',iron)): open(f'{out}/{n}-{t}.svg','w').write(f(t))
+    for n,f in(('title',title),('games',play),('hero',hero),('qstar',qstar),('sepsis',sepsis),('helios',helios),('xsake',xsake),('iron-sentry',iron)): open(f'{out}/{n}-{t}.svg','w').write(f(t))

@@ -4,7 +4,7 @@
 </picture>
 
 <p align="center">
-<a href="https://hridambiswas.github.io/lab/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/play-dark.svg"><img src="assets/play-light.svg" width="360" alt="Play 5 games from my research"></picture></a>
+<a href="https://hridambiswas.github.io/lab/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/games-dark.svg"><img src="assets/games-light.svg" width="300" alt="Play 5 games from my research"></picture></a>
 </p>
 
 <picture>
