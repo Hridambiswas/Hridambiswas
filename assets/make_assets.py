@@ -35,9 +35,20 @@ def posterior(n):
     A=K(X[k],X[k])+.09**2*np.eye(n);S=np.linalg.solve(A,K(X[k],G))
     return S.T@Y[k],np.sqrt(np.maximum(.45-np.sum(K(X[k],G)*S,0),0))
 
+def title(t):
+    c=TH[t]
+    return svg(1000,122,text(0,58,'Hridam Biswas',64,c['ink'],'d',track=-1.4)+text(2,106,'Machine learning that knows when it does not know.',32,c['mute']),'Hridam Biswas. Machine learning that knows when it does not know.')
+
+def play(t):
+    """The button to the games."""
+    c=TH[t];ink='#14110a';b=f'<rect width="1000" height="150" rx="16" fill="#e3a23c"/>'
+    b+=text(40,70,'Play 5 games from my research',53,ink,'d',track=-.8)+text(41,117,'Break into a room. Spot a fake scan. Beat the machine.',30,ink)
+    b+=f'<g><path d="M886 75H948M922 47L950 75L922 103" fill="none" stroke="{ink}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><animateTransform attributeName="transform" type="translate" values="0 0;12 0;0 0;0 0" keyTimes="0;.2;.45;1" dur="2.4s" repeatCount="indefinite"/></g>'
+    return svg(1000,150,b,'Play 5 games from my research. Break into a room, spot a fake scan, beat the machine.')
+
 def hero(t):
     """The model learns while you watch: points arrive and the band closes, except where there are none."""
-    c=TH[t];W,H=1000,400;ym,sc=272,62;px=G*W;py=lambda v:ym-v*sc
+    c=TH[t];W,H=1000,270;ym,sc=138,62;px=G*W;py=lambda v:ym-v*sc
     order=np.random.default_rng(3).permutation(X.size);N=[0,1,3,6,12,22,X.size]
     def paths(n):
         m,s=posterior(n)
@@ -46,7 +57,7 @@ def hero(t):
             return 'M'+'L'.join(up)+'L'+'L'.join(lo[::-1])+'Z'
         return band(1.96),band(1),'M'+'L'.join(f'{x:.0f},{v:.1f}' for x,v in zip(px,py(m)))
     P=[paths(n) for n in N];T0,STEP=.6,1.05;dur=STEP*(len(N)-1)
-    b=text(0,58,'Hridam Biswas',64,c['ink'],'d',track=-1.4)+text(2,104,'Machine learning that knows when it does not know.',29,c['mute'])
+    b=''
     spl=';'.join(['.4 0 .1 1']*(len(N)-1));kt=';'.join(f'{i/(len(N)-1):.4f}' for i in range(len(N)))
     for i,attr in enumerate((f'fill="{c["warm"]}" opacity=".16"',f'fill="{c["warm"]}" opacity=".24"',f'fill="none" stroke="{c["warm"]}" stroke-width="3" stroke-linejoin="round"')):
         b+=f'<path d="{P[-1][i]}" {attr}><animate attributeName="d" values="{";".join(p[i] for p in P)}" keyTimes="{kt}" calcMode="spline" keySplines="{spl}" begin="0s" dur="{dur}s"/></path>'
@@ -54,8 +65,8 @@ def hero(t):
         for j,k in enumerate(order[N[stage-1]:N[stage]]):
             on=(stage-1)*STEP+.05+.35*j/max(N[stage]-N[stage-1],1)
             b+=f'<circle cx="{X[k]*W:.1f}" cy="{py(Y[k]):.1f}" r="5" fill="{c["ink"]}" stroke="{c["bg"]}" stroke-width="1.4"><animate attributeName="r" values="0;0;11;5" keyTimes="0;{on/(on+.4):.3f};{(on+.12)/(on+.4):.3f};1" dur="{on+.4:.2f}s"/></circle>'
-    b+=text(0,390,'plenty of evidence',22,c['mute'])+text(999,390,'almost none, so it says so',22,c['mute'],anchor='end')
-    return svg(W,H,b,'Hridam Biswas. Machine learning that knows when it does not know. A model learns a curve from points as they arrive. Its uncertainty closes where there is data and stays wide where there is none.')
+    b+=text(0,260,'plenty of evidence',22,c['mute'])+text(999,260,'almost none, so it says so',22,c['mute'],anchor='end')
+    return svg(W,H,b,'A model learns a curve from points as they arrive. Its uncertainty closes where there is data and stays wide where there is none.')
 
 def qstar(t):
     c=TH[t];W,H=480,284;b=text(0,22,'False alarms on clean 3D scans',18,c['ink'],'s')
@@ -146,4 +157,4 @@ def iron(t):
 import os
 out=sys.argv[1];os.makedirs(out,exist_ok=True)
 for t in TH:
-    for n,f in(('hero',hero),('qstar',qstar),('sepsis',sepsis),('helios',helios),('xsake',xsake),('iron-sentry',iron)): open(f'{out}/{n}-{t}.svg','w').write(f(t))
+    for n,f in(('title',title),('play',play),('hero',hero),('qstar',qstar),('sepsis',sepsis),('helios',helios),('xsake',xsake),('iron-sentry',iron)): open(f'{out}/{n}-{t}.svg','w').write(f(t))
