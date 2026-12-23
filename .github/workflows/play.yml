@@ -1,0 +1,35 @@
+name: Play a visitor's look
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write   # writes only to the "live" branch
+  issues: write     # replies to the visitor and closes the issue
+
+concurrency:
+  group: play       # one at a time, and each run picks up every waiting issue
+
+jobs:
+  play:
+    if: startsWith(github.event.issue.title, 'look:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: live
+          path: live
+      - run: python3 game/run.py live
+      - name: Save the board to the live branch
+        working-directory: live
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json board-dark.svg board-light.svg
+          git diff --cached --quiet || { git commit -m "New look"; git push origin live; }
+      - run: python3 game/run.py reply
