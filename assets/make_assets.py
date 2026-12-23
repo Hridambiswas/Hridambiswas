@@ -14,8 +14,8 @@ def text(x,y,t,size,fill,font='r',anchor='start',track=0):
         g=gs[cm[ord(c)]];p=SVGPathPen(gs,ntos=lambda v:f'{v:.1f}'.rstrip('0').rstrip('.'))
         g.draw(TransformPen(p,(k,0,0,-k,x,y)));d+=p.getCommands();x+=g.width*k+track
     return f'<path fill="{fill}" d="{d}"/>'
-TH={'dark':dict(ink='#e6edf3',mute='#9198a1',rule='#3d444d',warm='#e3a23c',cool='#6cb6ff',bg='#0d1117'),
-    'light':dict(ink='#1f2328',mute='#59636e',rule='#d1d9e0',warm='#b8730a',cool='#0a5fbd',bg='#ffffff')}
+TH={'dark':dict(ink='#e6edf3',mute='#9198a1',rule='#3d444d',warm='#b07af0',band='#5b1690',o1=.5,o2=.8,cool='#6cb6ff',bg='#0d1117'),
+    'light':dict(ink='#1f2328',mute='#59636e',rule='#d1d9e0',warm='#5b1690',band='#5b1690',o1=.16,o2=.24,cool='#0a5fbd',bg='#ffffff')}
 def svg(w,h,body,label):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{label}">{body}</svg>'
 
@@ -41,7 +41,7 @@ def title(t):
 
 def play(t):
     """The button to the games."""
-    ink='#14110a';W,H=430,64;b=f'<rect width="{W}" height="{H}" rx="12" fill="#e3a23c"/>'+text(28,39.5,'Play 5 games from my research',21,ink,'s')
+    ink='#ffffff';W,H=430,64;b=f'<rect width="{W}" height="{H}" rx="12" fill="#5b1690"/>'+text(28,39.5,'Play 5 games from my research',21,ink,'s')
     b+=f'<g><path d="M368 32H396M385 21L396 32L385 43" fill="none" stroke="{ink}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><animateTransform attributeName="transform" type="translate" values="0 0;5 0;0 0;0 0" keyTimes="0;.2;.45;1" dur="2.4s" repeatCount="indefinite"/></g>'
     return svg(W,H,b,'Play 5 games from my research')
 
@@ -58,7 +58,7 @@ def hero(t):
     P=[paths(n) for n in N];T0,STEP=.6,1.05;dur=STEP*(len(N)-1)
     b=''
     spl=';'.join(['.4 0 .1 1']*(len(N)-1));kt=';'.join(f'{i/(len(N)-1):.4f}' for i in range(len(N)))
-    for i,attr in enumerate((f'fill="{c["warm"]}" opacity=".16"',f'fill="{c["warm"]}" opacity=".24"',f'fill="none" stroke="{c["warm"]}" stroke-width="3" stroke-linejoin="round"')):
+    for i,attr in enumerate((f'fill="{c["band"]}" opacity="{c["o1"]}"',f'fill="{c["band"]}" opacity="{c["o2"]}"',f'fill="none" stroke="{c["warm"]}" stroke-width="3" stroke-linejoin="round"')):
         b+=f'<path d="{P[-1][i]}" {attr}><animate attributeName="d" values="{";".join(p[i] for p in P)}" keyTimes="{kt}" calcMode="spline" keySplines="{spl}" begin="0s" dur="{dur}s"/></path>'
     for stage in range(1,len(N)):
         for j,k in enumerate(order[N[stage-1]:N[stage]]):
