@@ -12,10 +12,44 @@
    "y": 0.0175,
    "by": null,
    "gain": 0
+  },
+  {
+   "spot": "K",
+   "y": 0.7703,
+   "by": "Hridambiswas",
+   "gain": 8.9
   }
  ],
- "best": null,
- "total": 0,
- "players": [],
- "last": null
+ "best": {
+  "by": "Hridambiswas",
+  "gain": 8.9,
+  "round": 1,
+  "spot": "K"
+ },
+ "total": 1,
+ "players": [
+  "Hridambiswas"
+ ],
+ "last": {
+  "by": "Hridambiswas",
+  "spot": "K",
+  "gain": 8.9
+ },
+ "prev": [
+  {
+   "spot": "D",
+   "y": 0.2273,
+   "by": null,
+   "gain": 0
+  },
+  {
+   "spot": "Q",
+   "y": 0.0175,
+   "by": null,
+   "gain": 0
+  }
+ ],
+ "done": [
+  4
+ ]
 }
