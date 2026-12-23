@@ -134,7 +134,7 @@ def iron(t):
     for v,l in((1.5,'open a trade'),(-1.5,'open a trade')):
         b+=f'<path d="M0 {y(v)}H{W}" stroke="{c["cool"]}" stroke-width="2" stroke-dasharray="7 6"/>'
     b+=f'<rect x="0" y="{y(.5)}" width="{W}" height="{y(-.5)-y(.5)}" fill="{c["mute"]}" opacity=".16"/>'
-    b+=f'<clipPath id="i"><rect width="{W}" height="{H}"><animate attributeName="width" values="0;{W};{W}" keyTimes="0;.8;1" dur="10s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#i)">'
+    b+=f'<clipPath id="i"><rect width="{W}" height="{H}"><animate attributeName="width" values="{W};{W};0;{W};{W}" keyTimes="0;.18;.181;.88;1" dur="12s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#i)">'
     b+='<path d="M'+'L'.join(f'{x(i):.1f},{y(v):.1f}' for i,v in enumerate(z))+f'" fill="none" stroke="{c["ink"]}" stroke-width="2.6" stroke-linejoin="round"/>'
     pos=False
     for i,a in enumerate(act):

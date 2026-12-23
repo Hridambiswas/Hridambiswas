@@ -9,6 +9,8 @@ Final year B.Tech in Computer Science at KIIT, with a minor in Quantum Computing
 
 [Portfolio](https://hridambiswas.github.io) &nbsp;·&nbsp; [Google Scholar](https://scholar.google.com/citations?user=0Tg1nYYAAAAJ) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/hridam-biswas-22b0392a5/) &nbsp;·&nbsp; [Email](mailto:hridambiswas2005@gmail.com)
 
+**[Play five small games made from my research](https://hridambiswas.github.io/lab/)**. Break into a room, spot a fake scan, decide if a claim deserves your trust.
+
 ## Teach this model something
 
 A curve is hidden below. The shaded band is where the model thinks it could be. **Pick a letter** and the model will go and look there. The best looks remove the most doubt, and the whole page shares one model.
