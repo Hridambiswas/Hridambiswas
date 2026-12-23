@@ -1,6 +1,18 @@
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/title-dark.svg">
+  <img src="assets/title-light.svg" width="100%" alt="Hridam Biswas. Machine learning that knows when it does not know.">
+</picture>
+
+<a href="https://hridambiswas.github.io/lab/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/play-dark.svg">
+  <img src="assets/play-light.svg" width="100%" alt="Play 5 games from my research. Break into a room, spot a fake scan, beat the machine.">
+</picture>
+</a>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Hridam Biswas. Machine learning that knows when it does not know. A model learns a curve as points arrive. Its uncertainty closes where there is data and stays wide where there is none.">
+  <img src="assets/hero-light.svg" width="100%" alt="A model learns a curve as points arrive. Its uncertainty closes where there is data and stays wide where there is none.">
 </picture>
 
 Models tend to be most confident exactly where the evidence is thinnest. I work on making that honest, in medical imaging, in hospital decisions, and in the systems that run them.
@@ -8,8 +20,6 @@ Models tend to be most confident exactly where the evidence is thinnest. I work 
 Final year B.Tech in Computer Science at KIIT, with a minor in Quantum Computing. Previously at Dell Technologies, ISTA Austria, Dhamm.AI and Microsoft.
 
 [Portfolio](https://hridambiswas.github.io) &nbsp;·&nbsp; [Google Scholar](https://scholar.google.com/citations?user=0Tg1nYYAAAAJ) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/hridam-biswas-22b0392a5/) &nbsp;·&nbsp; [Email](mailto:hridambiswas2005@gmail.com)
-
-**[Play five small games made from my research](https://hridambiswas.github.io/lab/)**. Break into a room, spot a fake scan, decide if a claim deserves your trust.
 
 ## Teach this model something
 

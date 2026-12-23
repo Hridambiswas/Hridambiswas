@@ -154,7 +154,7 @@ def draw(st, theme):
     b += t(W, 36, f'{d}% doubt left', 38, c['warm'], 600, 'end')
     b += t(0, 72, f'ends at {DONE}%', 25, c['mute'])
     n = len(st['players'])
-    b += t(W, 72, f'{st["total"]} looks by {n} {"visitor" if n == 1 else "visitors"} so far' if st['total'] else 'Nobody has played yet. Be the first.', 25, c['mute'], 400, 'end')
+    b += t(W, 72, f'{st["total"]} {"look" if st["total"] == 1 else "looks"} by {n} {"visitor" if n == 1 else "visitors"} so far' if st['total'] else 'Nobody has played yet. Be the first.', 25, c['mute'], 400, 'end')
     for i, s in enumerate(SPOTS):
         x = (i + .5) * W / 20
         b += f'<path d="M{x} {TOP}V{BOT}" stroke="{c["rule"]}" stroke-width="1.5"/>'
