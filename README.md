@@ -42,13 +42,13 @@ A dosing policy that changes a clinician's dose only where patient data supports
 
 ## Things I have built
 
-| | |
-|---|---|
-| **[Helios](https://github.com/Hridambiswas/helios)** | Six agents answer a question over your documents. One plans, one retrieves, one runs code, one writes, and two check the answer. LangGraph, FastAPI, React. |
-| **[graph-kernel-injection](https://github.com/Hridambiswas/graph-kernel-injection)** | A PyTorch FX pass that finds attention in a model and swaps in a block sparse Triton kernel. 58 CPU tests pass, GPU benchmarks still to come. |
-| **[XSAKE](https://github.com/Hridambiswas/XSAKE)** | Attention in JAX where each head gets its own sparsity, set by how spread out its attention is. |
-| **[Iron-Sentry](https://github.com/Hridambiswas/iron-sentry)** | A pairs trading bot for Indian stocks with drawdown limits, a watchdog and Telegram alerts. Paper trading only. |
-| **[CreditSense](https://github.com/Hridambiswas/creditsense)** | Default prediction on 32,416 loan records, ROC AUC 0.929, with a small scoring API. |
+<table>
+<tr><td width="24%"><b><a href="https://github.com/Hridambiswas/helios">Helios</a></b></td><td>Six agents answer a question over your documents. One plans, one retrieves, one runs code, one writes, and two check the answer. LangGraph, FastAPI, React.</td></tr>
+<tr><td width="24%"><b><a href="https://github.com/Hridambiswas/graph-kernel-injection">graph-kernel-injection</a></b></td><td>A PyTorch FX pass that finds attention in a model and swaps in a block sparse Triton kernel. 58 CPU tests pass, GPU benchmarks still to come.</td></tr>
+<tr><td width="24%"><b><a href="https://github.com/Hridambiswas/XSAKE">XSAKE</a></b></td><td>Attention in JAX where each head gets its own sparsity, set by how spread out its attention is.</td></tr>
+<tr><td width="24%"><b><a href="https://github.com/Hridambiswas/iron-sentry">Iron-Sentry</a></b></td><td>A pairs trading bot for Indian stocks with drawdown limits, a watchdog and Telegram alerts. Paper trading only.</td></tr>
+<tr><td width="24%"><b><a href="https://github.com/Hridambiswas/creditsense">CreditSense</a></b></td><td>Default prediction on 32,416 loan records, ROC AUC 0.929, with a small scoring API.</td></tr>
+</table>
 
 **Mostly used:** Python, PyTorch, JAX, FastAPI, LangGraph, Docker, PostgreSQL, Azure
 
