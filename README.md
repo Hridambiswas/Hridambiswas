@@ -1,83 +1,55 @@
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b27,100:70a5fd&height=200&section=header&text=Hridam%20Biswas&fontSize=50&fontColor=c0caf5&fontAlignY=38&desc=IEEE%20Researcher%20%C2%B7%20ML%20Engineer%20%C2%B7%20KIIT%20University&descAlignY=55&descColor=a9b1d6" />
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-hridambiswas.github.io-70a5fd?style=for-the-badge&logo=githubpages&logoColor=white)](https://hridambiswas.github.io)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Hridam%20Biswas-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hridam-biswas-22b0392a5/)
-[![Email](https://img.shields.io/badge/Email-hridambiswas2005@gmail.com-ea4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:hridambiswas2005@gmail.com)
-
-</div>
-
----
-
-<img align="right" width="360" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Hridambiswas&theme=tokyonight&utcOffset=5.5" />
-
-### I ship ML that runs in production, not just notebooks.
-
-Currently building **[Helios](https://github.com/Hridambiswas/helios)** — a full-stack agentic RAG system with LangGraph, ChromaDB & per-token WebSocket streaming — and **[Iron-Sentry](https://github.com/Hridambiswas/iron-sentry)**, an autonomous stat-arb bot live on NSE markets.
-
-- Production systems that run 24/7 — real money, real users
-- Statistical rigor first — if the math doesn't hold, the code doesn't ship
-- Final year @ KIIT · IEEE Student Researcher
-
-<br clear="right"/>
-
----
-
-<div align="center">
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hridambiswas/Hridambiswas/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hridambiswas/Hridambiswas/output/github-contribution-grid-snake.svg" />
-  <img alt="github-snake" src="https://raw.githubusercontent.com/Hridambiswas/Hridambiswas/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="Hridam Biswas. Machine learning that knows when it does not know. A Gaussian process fit whose uncertainty band widens where the data runs out.">
 </picture>
 
-</div>
+Models tend to be most confident exactly where the evidence is thinnest. I work on making that honest, in medical imaging, clinical decision making, and the systems that run them.
 
----
+Final year B.Tech in Computer Science at KIIT, with a minor in Quantum Computing. Previously at Dell Technologies, ISTA Austria, Dhamm.AI and Microsoft.
 
-## Projects
+[Portfolio](https://hridambiswas.github.io) &nbsp;·&nbsp; [Google Scholar](https://scholar.google.com/citations?user=0Tg1nYYAAAAJ) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/hridam-biswas-22b0392a5/) &nbsp;·&nbsp; [Email](mailto:hridambiswas2005@gmail.com)
 
-| Project | What it does | Result |
-|---|---|---|
-| [**Helios**](https://github.com/Hridambiswas/helios) | Agentic RAG assistant — LangGraph pipeline, ChromaDB + BM25 hybrid retrieval, per-token WebSocket streaming, FastAPI + React, full CI/CD on EC2 + Vercel | Live at [helios-hridam.ddns.net](https://helios-hridam.vercel.app) · critic-gated retry loop · 70-commit feature rollout |
-| [**Iron-Sentry**](https://github.com/Hridambiswas/iron-sentry) | Autonomous NSE pairs trading bot — OLS hedge ratio, z-score mean reversion, ghost-order guard, Telegram alerts | ≥1 trade/day guaranteed, live paper trading |
-| [**ComorbidNet**](https://github.com/Hridambiswas/comorbidnet) | Detects T2D + HTN + MetS + CKD simultaneously via Classifier Chains — captures the metabolic cascade independent models miss | +0.03 AUC gain, Hamming loss 0.09 → 0.07 |
-| [**CreditSense**](https://github.com/Hridambiswas/creditsense) | Real-time credit risk API — LR + RF + GBM ensemble, FastAPI backend, one-click Render deploy | Trained on 23K+ real loan records |
-| [**V2V Perception**](https://github.com/Hridambiswas/v2v-perception) | V2V collaborative hazard detection — DeepLabV3 segmentation → XOR delta zones → 48K CNN decision model | HACK4IMPACT Track 2 submission |
+## Research
 
----
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## Tech Stack
+**[Q\*: where does a synthetic scan fail?](https://github.com/Hridambiswas/3D-DGGAN-QMap)**
 
-<div align="center">
+Usual metrics give a generated CT one score. Q\* marks the exact voxels that are wrong, with a stated error rate. Co-author, under review.
 
-<img src="https://skillicons.dev/icons?i=python,pytorch,tensorflow,sklearn,fastapi,sqlite,git,github&theme=dark&perline=8" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/qstar-dark.svg">
+  <img src="assets/qstar-light.svg" width="100%" alt="False alarms on clean volumes, before and with Q*. Liver 9.8% to 5.1%, spine 12.7% to 4.1%, brain 11.6% to 4.7%. Target 5%.">
+</picture>
 
-<img src="https://skillicons.dev/icons?i=java,c,aws,azure,gcp,linux,mysql,vscode&theme=dark&perline=8" />
+</td>
+<td width="50%" valign="top">
 
-<br/>
+**[Safer reinforcement learning for sepsis](https://github.com/Hridambiswas/safer-offline-rl-sepsis)**
 
-<img src="https://skillicons.dev/icons?i=docker,anaconda,bash,cpp,kubernetes,postgres,redis,grafana&theme=dark&perline=8" />
+A dosing policy that changes a clinician's dose only where patient data supports it, and says so when it cannot. First author, under review.
 
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sepsis-dark.svg">
+  <img src="assets/sepsis-light.svg" width="100%" alt="Effective patients behind each estimate. At most 17 for 16 learned policies, 1,360 to 5,415 for certified deferral.">
+</picture>
 
-<br/>
+</td>
+</tr>
+</table>
 
-<div align="center">
+## Things I have built
 
-```
-Statistical Arbitrage · Classifier Chains · SHAP · XGBoost · OpenCV
-asyncio · DeepLabV3 · NLP · Transformers · Power BI · Grafana · Redis
-LangGraph · ChromaDB · LangChain · WebSocket Streaming · RAG
-```
+| | |
+|---|---|
+| **[Helios](https://github.com/Hridambiswas/helios)** | Six agents answer a question over your documents. One plans, one retrieves, one runs code, one writes, and two check the answer. LangGraph, FastAPI, React. |
+| **[graph-kernel-injection](https://github.com/Hridambiswas/graph-kernel-injection)** | A PyTorch FX pass that finds attention in a model and swaps in a block sparse Triton kernel. 58 CPU tests pass, GPU benchmarks still to come. |
+| **[XSAKE](https://github.com/Hridambiswas/XSAKE)** | Attention in JAX where each head gets its own sparsity, set by how spread out its attention is. |
+| **[Iron-Sentry](https://github.com/Hridambiswas/iron-sentry)** | A pairs trading bot for Indian stocks with drawdown limits, a watchdog and Telegram alerts. Paper trading only. |
+| **[CreditSense](https://github.com/Hridambiswas/creditsense)** | Default prediction on 32,416 loan records, ROC AUC 0.929, with a small scoring API. |
 
-</div>
+**Mostly used:** Python, PyTorch, JAX, FastAPI, LangGraph, Docker, PostgreSQL, Azure
 
----
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b27,100:70a5fd&height=100&section=footer" />
-
-</div>
+<sub>The curve at the top is a real Gaussian process fit, and both charts use numbers from the linked repositories. All of it is drawn by <a href="assets/make_assets.py">one script</a>.</sub>
