@@ -3,12 +3,9 @@
   <img src="assets/title-light.svg" width="100%" alt="Hridam Biswas. Machine learning that knows when it does not know.">
 </picture>
 
-<a href="https://hridambiswas.github.io/lab/">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/play-dark.svg">
-  <img src="assets/play-light.svg" width="100%" alt="Play 5 games from my research. Break into a room, spot a fake scan, beat the machine.">
-</picture>
-</a>
+<p align="center">
+<a href="https://hridambiswas.github.io/lab/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/games-dark.svg"><img src="assets/games-light.svg" width="300" alt="Play 5 games from my research"></picture></a>
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">

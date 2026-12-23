@@ -41,10 +41,9 @@ def title(t):
 
 def play(t):
     """The button to the games."""
-    c=TH[t];ink='#14110a';b=f'<rect width="1000" height="150" rx="16" fill="#e3a23c"/>'
-    b+=text(40,70,'Play 5 games from my research',53,ink,'d',track=-.8)+text(41,117,'Break into a room. Spot a fake scan. Beat the machine.',30,ink)
-    b+=f'<g><path d="M886 75H948M922 47L950 75L922 103" fill="none" stroke="{ink}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><animateTransform attributeName="transform" type="translate" values="0 0;12 0;0 0;0 0" keyTimes="0;.2;.45;1" dur="2.4s" repeatCount="indefinite"/></g>'
-    return svg(1000,150,b,'Play 5 games from my research. Break into a room, spot a fake scan, beat the machine.')
+    ink='#14110a';W,H=430,64;b=f'<rect width="{W}" height="{H}" rx="12" fill="#e3a23c"/>'+text(28,39.5,'Play 5 games from my research',21,ink,'s')
+    b+=f'<g><path d="M368 32H396M385 21L396 32L385 43" fill="none" stroke="{ink}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><animateTransform attributeName="transform" type="translate" values="0 0;5 0;0 0;0 0" keyTimes="0;.2;.45;1" dur="2.4s" repeatCount="indefinite"/></g>'
+    return svg(W,H,b,'Play 5 games from my research')
 
 def hero(t):
     """The model learns while you watch: points arrive and the band closes, except where there are none."""
@@ -157,4 +156,4 @@ def iron(t):
 import os
 out=sys.argv[1];os.makedirs(out,exist_ok=True)
 for t in TH:
-    for n,f in(('title',title),('play',play),('hero',hero),('qstar',qstar),('sepsis',sepsis),('helios',helios),('xsake',xsake),('iron-sentry',iron)): open(f'{out}/{n}-{t}.svg','w').write(f(t))
+    for n,f in(('title',title),('games',play),('hero',hero),('qstar',qstar),('sepsis',sepsis),('helios',helios),('xsake',xsake),('iron-sentry',iron)): open(f'{out}/{n}-{t}.svg','w').write(f(t))
