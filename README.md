@@ -40,6 +40,13 @@ A dosing policy that changes a clinician's dose only where patient data supports
 </tr>
 </table>
 
+### Smaller studies
+
+<table>
+<tr><td width="24%"><b><a href="https://github.com/Hridambiswas/line-cloud-maps">Where do line clouds leak?</a></b></td><td>Hiding a 3D map as random lines still leaks points. I found which ones, and a cheap fix that keeps localisation working on the one scene tested. Builds on Pablo Speciale and co-authors, CVPR 2019.</td></tr>
+<tr><td width="24%"><b><a href="https://github.com/Hridambiswas/misconception-vs-slip">Misconception or slip?</a></b></td><td>When an AI plays a student, can it tell a careless slip from a real misunderstanding? Follows two papers from Mrinmaya Sachan and co-authors.</td></tr>
+</table>
+
 ## Things I have built
 
 <table>
