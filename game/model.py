@@ -120,8 +120,8 @@ def play(st, spot, player):
 
 
 # ---------------------------------------------------------------- picture
-TH = {'dark': dict(ink='#e6edf3', mute='#9198a1', rule='#30363d', warm='#e3a23c', cool='#6cb6ff', bg='#0d1117'),
-      'light': dict(ink='#1f2328', mute='#59636e', rule='#d1d9e0', warm='#b8730a', cool='#0a5fbd', bg='#ffffff')}
+TH = {'dark': dict(ink='#e6edf3', mute='#9198a1', rule='#30363d', warm='#b07af0',band='#5b1690',o1=.5,o2=.8, cool='#6cb6ff', bg='#0d1117'),
+      'light': dict(ink='#1f2328', mute='#59636e', rule='#d1d9e0', warm='#5b1690',band='#5b1690',o1=.16,o2=.24, cool='#0a5fbd', bg='#ffffff')}
 W, YM, SC, TOP, BOT = 1000, 268, 84, 96, 440
 
 
@@ -159,8 +159,8 @@ def draw(st, theme):
         x = (i + .5) * W / 20
         b += f'<path d="M{x} {TOP}V{BOT}" stroke="{c["rule"]}" stroke-width="1.5"/>'
         b += t(x, BOT + 32, s, 28, c['ink'], 600, 'middle')
-    b += morph(old[0], now[0], f'fill="{c["warm"]}" opacity=".17"')
-    b += morph(old[1], now[1], f'fill="{c["warm"]}" opacity=".26"')
+    b += morph(old[0], now[0], f'fill="{c["band"]}" opacity="{c["o1"]}"')
+    b += morph(old[1], now[1], f'fill="{c["band"]}" opacity="{c["o2"]}"')
     b += morph(old[2], now[2], f'fill="none" stroke="{c["warm"]}" stroke-width="3.5" stroke-linejoin="round"')
     fresh = len(st['looks']) - 1 if st.get('prev') else -1
     for i, l in enumerate(st['looks']):
