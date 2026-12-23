@@ -28,21 +28,34 @@ K=lambda a,b:.45*np.exp(-(a[:,None]-b[None])**2/(2*.085**2))
 G=np.linspace(0,1,150);A=K(X,X)+.09**2*np.eye(X.size);S=np.linalg.solve(A,K(X,G))
 MU=S.T@Y;SD=np.sqrt(np.maximum(.45-np.sum(K(X,G)*S,0),0))
 
+def posterior(n):
+    """The same fit after seeing only the first n points of a random order."""
+    k=np.random.default_rng(3).permutation(X.size)[:n]
+    if not n: return np.zeros_like(G),np.full_like(G,.45**.5)
+    A=K(X[k],X[k])+.09**2*np.eye(n);S=np.linalg.solve(A,K(X[k],G))
+    return S.T@Y[k],np.sqrt(np.maximum(.45-np.sum(K(X[k],G)*S,0),0))
+
 def hero(t):
-    c=TH[t];W,H=1000,330;x0,x1,ym,sc=0,1000,226,52
-    px=x0+G*(x1-x0);py=lambda v:ym-v*sc
-    def band(m):
-        up=[f'{a:.1f},{b:.1f}' for a,b in zip(px,py(MU+m*SD))];lo=[f'{a:.1f},{b:.1f}' for a,b in zip(px,py(MU-m*SD))]
-        return 'M'+'L'.join(up)+'L'+'L'.join(lo[::-1])+'Z'
-    b=text(0,52,'Hridam Biswas',50,c['ink'],'d',track=-1)
-    b+=text(1,88,'Machine learning that knows when it does not know.',21,c['mute'])
-    b+=f'<clipPath id="r"><rect x="0" y="0" height="{H}" width="{W}"><animate attributeName="width" from="0" to="{W}" dur="2.2s" calcMode="spline" keyTimes="0;1" keySplines=".3 0 .2 1" fill="freeze"/></rect></clipPath><g clip-path="url(#r)">'
-    b+=f'<path d="{band(1.96)}" fill="{c["warm"]}" opacity=".16"/><path d="{band(1)}" fill="{c["warm"]}" opacity=".24"/>'
-    b+='<path d="M'+'L'.join(f'{a:.1f},{v:.1f}' for a,v in zip(px,py(MU)))+f'" fill="none" stroke="{c["warm"]}" stroke-width="2.6" stroke-linejoin="round"/>'
-    for a,v in zip(X,Y): b+=f'<circle cx="{x0+a*(x1-x0):.1f}" cy="{py(v):.1f}" r="4" fill="{c["ink"]}" stroke="{c["bg"]}" stroke-width="1.2"/>'
-    b+='</g>'
-    b+=text(1,322,'plenty of evidence',15,c['mute'])+text(999,322,'almost none, so the band opens up',15,c['mute'],anchor='end')
-    return svg(W,H,b,'Hridam Biswas. Machine learning that knows when it does not know. A Gaussian process fit whose uncertainty band widens where data runs out.')
+    """The model learns while you watch: points arrive and the band closes, except where there are none."""
+    c=TH[t];W,H=1000,400;ym,sc=272,62;px=G*W;py=lambda v:ym-v*sc
+    order=np.random.default_rng(3).permutation(X.size);N=[0,1,3,6,12,22,X.size]
+    def paths(n):
+        m,s=posterior(n)
+        def band(k):
+            up=[f'{x:.0f},{v:.1f}' for x,v in zip(px,py(m+k*s))];lo=[f'{x:.0f},{v:.1f}' for x,v in zip(px,py(m-k*s))]
+            return 'M'+'L'.join(up)+'L'+'L'.join(lo[::-1])+'Z'
+        return band(1.96),band(1),'M'+'L'.join(f'{x:.0f},{v:.1f}' for x,v in zip(px,py(m)))
+    P=[paths(n) for n in N];T0,STEP=.6,1.05;dur=STEP*(len(N)-1)
+    b=text(0,58,'Hridam Biswas',64,c['ink'],'d',track=-1.4)+text(2,104,'Machine learning that knows when it does not know.',29,c['mute'])
+    spl=';'.join(['.4 0 .1 1']*(len(N)-1));kt=';'.join(f'{i/(len(N)-1):.4f}' for i in range(len(N)))
+    for i,attr in enumerate((f'fill="{c["warm"]}" opacity=".16"',f'fill="{c["warm"]}" opacity=".24"',f'fill="none" stroke="{c["warm"]}" stroke-width="3" stroke-linejoin="round"')):
+        b+=f'<path d="{P[-1][i]}" {attr}><animate attributeName="d" values="{";".join(p[i] for p in P)}" keyTimes="{kt}" calcMode="spline" keySplines="{spl}" begin="0s" dur="{dur}s"/></path>'
+    for stage in range(1,len(N)):
+        for j,k in enumerate(order[N[stage-1]:N[stage]]):
+            on=(stage-1)*STEP+.05+.35*j/max(N[stage]-N[stage-1],1)
+            b+=f'<circle cx="{X[k]*W:.1f}" cy="{py(Y[k]):.1f}" r="5" fill="{c["ink"]}" stroke="{c["bg"]}" stroke-width="1.4"><animate attributeName="r" values="0;0;11;5" keyTimes="0;{on/(on+.4):.3f};{(on+.12)/(on+.4):.3f};1" dur="{on+.4:.2f}s"/></circle>'
+    b+=text(0,390,'plenty of evidence',22,c['mute'])+text(999,390,'almost none, so it says so',22,c['mute'],anchor='end')
+    return svg(W,H,b,'Hridam Biswas. Machine learning that knows when it does not know. A model learns a curve from points as they arrive. Its uncertainty closes where there is data and stays wide where there is none.')
 
 def qstar(t):
     c=TH[t];W,H=480,284;b=text(0,22,'False alarms on clean 3D scans',18,c['ink'],'s')
@@ -72,7 +85,65 @@ def sepsis(t):
     a,z=xs(1360),xs(5415)
     b+=text(4,168,'Certified deferral',15,c['ink'],'m')+f'<rect x="{a:.1f}" y="178" width="{z-a:.1f}" height="26" rx="2" fill="{c["warm"]}"/>'+text(a-9,197,'1,360 to 5,415',15,c['ink'],'s','end')
     return svg(W,H+6,b,'Effective patients behind each policy estimate: at most 17 for 16 learned policies, 1,360 to 5,415 for certified deferral.')
+
+import json
+CARD=json.load(open(__file__.replace('make_assets.py','card_data.json')))
+
+def helios(t):
+    """One question moving through the six agents, including the retry loop."""
+    c=TH[t];W,H=1000,250;names=['Planner','Retriever','Executor','Writer','Critic','Verifier']
+    what=['splits it up','finds evidence','runs code','answers','scores it','second model']
+    xs=[84+i*166.4 for i in range(6)];y=112;b=f'<path d="M{xs[0]} {y}H{xs[-1]}" stroke="{c["rule"]}" stroke-width="3"/>'
+    loop=f'M{xs[4]} {y}C{xs[4]} {y-104} {xs[3]} {y-104} {xs[3]} {y}'
+    b+=f'<path d="{loop}" fill="none" stroke="{c["cool"]}" stroke-width="2.5" stroke-dasharray="6 6"/>'+text((xs[3]+xs[4])/2,22,'low score, write it again',21,c['cool'],'m','middle')
+    path=f'M{xs[0]} {y}L{xs[4]} {y}C{xs[4]} {y-104} {xs[3]} {y-104} {xs[3]} {y}L{xs[5]} {y}'
+    L=[4*166.4,250,2*166.4];tot=sum(L);D=7.0
+    hits={0:[0],1:[166.4],2:[332.8],3:[499.2,L[0]+L[1]],4:[L[0],L[0]+L[1]+166.4],5:[tot]}
+    for i,(n,w) in enumerate(zip(names,what)):
+        kt=[0];kv=[0]
+        for h in hits[i]:
+            q=h/tot*.86
+            for a,v in((q-.012,0),(q+.012,1),(q+.10,0)):
+                a=min(max(a,kt[-1]+.001),.999);kt.append(a);kv.append(v)
+        kt.append(1);kv.append(0)
+        b+=f'<circle cx="{xs[i]}" cy="{y}" r="25" fill="{c["bg"]}" stroke="{c["ink"]}" stroke-width="3"/><circle cx="{xs[i]}" cy="{y}" r="16" fill="{c["warm"]}" opacity="0"><animate attributeName="opacity" values="{";".join(map(str,kv))}" keyTimes="{";".join(f"{k:.3f}" for k in kt)}" dur="{D}s" repeatCount="indefinite"/></circle>'
+        b+=text(xs[i],y+66,n,27,c['ink'],'s','middle')+text(xs[i],y+97,what[i],21,c['mute'],anchor='middle')
+    b+=f'<circle r="9" fill="{c["warm"]}"><animateMotion path="{path}" keyPoints="0;1;1" keyTimes="0;.86;1" calcMode="linear" dur="{D}s" repeatCount="indefinite"/></circle>'
+    return svg(W,H,b,'A question moves through six agents in Helios: planner, retriever, executor, writer, critic and verifier. If the critic gives a low score, the answer is written again.')
+
+def xsake(t):
+    """Block masks returned by XSAKE's build_hads_profile for eight made-up attention heads."""
+    c=TH[t];W,H=1000,250;b='';n=len(CARD['masks'][0]);cell=6.6;w=n*cell;gap=(W-8*w)/7
+    for h,(m,s) in enumerate(zip(CARD['masks'],CARD['sparsity'])):
+        x=h*(w+gap);on='';off=''
+        for i,row in enumerate(m):
+            for j,v in enumerate(row):
+                r=f'M{x+j*cell:.1f} {44+i*cell:.1f}h5.4v5.4h-5.4z'
+                if v: on+=r
+                else: off+=r
+        b+=text(x+w/2,28,f'head {h+1}',21,c['mute'],anchor='middle')
+        b+=f'<path d="{off}" fill="{c["warm"]}"><animate attributeName="opacity" values="1;1;.13;.13;1" keyTimes="0;{.08+h*.045:.3f};{.16+h*.045:.3f};.93;1" dur="7s" repeatCount="indefinite"/><set attributeName="opacity" to=".13"/></path><path d="{on}" fill="{c["warm"]}"/>'
+        b+=text(x+w/2,184,f'{round(100*(1-np.mean(m)))}%',27,c['ink'],'s','middle')
+    b+=text(0,232,'focused heads skip more blocks',22,c['mute'])+text(W,232,'wide ones skip fewer',22,c['mute'],anchor='end')
+    return svg(W,H,b,'Eight attention masks made by XSAKE. Heads that focus on few tokens skip most blocks, heads that look everywhere skip few.')
+
+def iron(t):
+    """The z-score engine from Iron-Sentry run on simulated prices, one trade at a time."""
+    c=TH[t];W,H=1000,300;z=[v for v,_ in CARD['z']];act=[a for _,a in CARD['z']];n=len(z);x=lambda i:4+i*(W-8)/(n-1);y=lambda v:136-v*31
+    b=''
+    for v,l in((1.5,'open a trade'),(-1.5,'open a trade')):
+        b+=f'<path d="M0 {y(v)}H{W}" stroke="{c["cool"]}" stroke-width="2" stroke-dasharray="7 6"/>'
+    b+=f'<rect x="0" y="{y(.5)}" width="{W}" height="{y(-.5)-y(.5)}" fill="{c["mute"]}" opacity=".16"/>'
+    b+=f'<clipPath id="i"><rect width="{W}" height="{H}"><animate attributeName="width" values="0;{W};{W}" keyTimes="0;.8;1" dur="10s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#i)">'
+    b+='<path d="M'+'L'.join(f'{x(i):.1f},{y(v):.1f}' for i,v in enumerate(z))+f'" fill="none" stroke="{c["ink"]}" stroke-width="2.6" stroke-linejoin="round"/>'
+    pos=False
+    for i,a in enumerate(act):
+        if not pos and a.startswith('ENTER'): pos=True;b+=f'<circle cx="{x(i):.1f}" cy="{y(z[i]):.1f}" r="8" fill="{c["warm"]}" stroke="{c["bg"]}" stroke-width="2"/>'
+        elif pos and a in('EXIT','STOP'): pos=False;b+=f'<circle cx="{x(i):.1f}" cy="{y(z[i]):.1f}" r="7" fill="{c["bg"]}" stroke="{c["warm"]}" stroke-width="3"/>'
+    b+='</g>'
+    b+=f'<circle cx="10" cy="280" r="8" fill="{c["warm"]}"/>'+text(28,288,'prices drift apart, open',22,c['mute'])+f'<circle cx="330" cy="280" r="7" fill="{c["bg"]}" stroke="{c["warm"]}" stroke-width="3"/>'+text(348,288,'back together, close',22,c['mute'])+text(W,288,'simulated prices',22,c['mute'],anchor='end')
+    return svg(W,H,b,'The Iron-Sentry signal on simulated prices. It opens a trade when two related prices drift apart and closes it when they come back together.')
 import os
 out=sys.argv[1];os.makedirs(out,exist_ok=True)
 for t in TH:
-    for n,f in(('hero',hero),('qstar',qstar),('sepsis',sepsis)): open(f'{out}/{n}-{t}.svg','w').write(f(t))
+    for n,f in(('hero',hero),('qstar',qstar),('sepsis',sepsis),('helios',helios),('xsake',xsake),('iron-sentry',iron)): open(f'{out}/{n}-{t}.svg','w').write(f(t))
